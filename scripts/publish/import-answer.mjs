@@ -40,21 +40,26 @@ fs.writeFileSync(tmpMd, md);
 console.log(`导入文件 ${tmpMd}，外链图 ${imgUrls.length} 张`);
 
 // ---------- 2. 接管空间与页面 ----------
-// 空间可能因用户接管而 ownership=user，按官方恢复模式取回
-// 空间 id 会变，永远按名字 'zhihu-draft' 找；找不到才退回固定 id
-const FALLBACK_SPACE_ID = 1;
+// 每个问题申请独立 space（默认 zhihu-draft-<问题id>），跨会话互不抢占；
+// 同一问题重跑复用同名 space 续接。控制权在用户侧默认不抢（EGO_TAKEOVER=1 显式接管）。
+const url = questionUrl || (raw.match(/https:\/\/www\.zhihu\.com\/question\/\d+/) || [])[0];
+if (!url) { console.error('找不到问题 URL，请作为第二个参数传入'); process.exit(1); }
+const qid = (url.match(/question\/(\d+)/) || [])[1];
+const spaceName = args.space || `zhihu-draft-${qid}`;
 const spaces = await listTaskSpaces();
-const sEntry = spaces.find(s => s.name === 'zhihu-draft' && s.ownership !== 'user') || spaces.find(s => s.id === FALLBACK_SPACE_ID);
+const sEntry = spaces.find(s => s.name === spaceName);
+if (sEntry && (sEntry.ownership === 'user' || sEntry.ownership === 'agentDelegatedToUser') && !process.env.EGO_TAKEOVER) {
+  console.error(`space '${spaceName}' 控制权在用户侧（${sEntry.ownership}），默认不抢占。等对方释放后重跑，或 EGO_TAKEOVER=1 显式接管`);
+  process.exit(1);
+}
 const task = !sEntry
-  ? await taskSpace('zhihu-draft')
+  ? await taskSpace(spaceName)
   : sEntry.ownership === 'user'
     ? await claimTaskSpace(sEntry.id)
     : sEntry.ownership === 'agentDelegatedToUser'
       ? await takeOverTaskSpace(sEntry.id)
       : await taskSpace(sEntry.id);
-const url = questionUrl || (raw.match(/https:\/\/www\.zhihu\.com\/question\/\d+/) || [])[0];
-if (!url) { console.error('找不到问题 URL，请作为第二个参数传入'); process.exit(1); }
-const qid = (url.match(/question\/(\d+)/) || [])[1];
+console.log(`space: ${spaceName} (id=${task.spaceId})`);
 
 const tabs = await task.tabs();
 let entry = tabs.find(t => (t.url || '').includes(`question/${qid}`));
@@ -83,28 +88,25 @@ if (!hasEditor) {
   await page.waitForSelector('.public-DraftEditor-content[contenteditable=true]', { state: 'attached', timeout: 15000 });
 }
 
-// ---------- 4. 清空编辑器（Draft.js：循环派发退格/前删，勿用 selectAll） ----------
-await page.evaluate(`document.querySelector('.public-DraftEditor-content[contenteditable=true]').focus()`);
-for (let round = 0; round < 30; round++) {
-  const st = await page.evaluate(`(()=>{
-    const e=document.querySelector('.public-DraftEditor-content');
-    for(let i=0;i<400;i++) e.dispatchEvent(new KeyboardEvent('keydown',{key:'Backspace',keyCode:8,which:8,bubbles:true,cancelable:true}));
-    return JSON.stringify({chars:e.innerText.trim().length, blocks:e.querySelectorAll('[data-block]').length, imgs:e.querySelectorAll('img').length});
-  })()`);
+// ---------- 4. 清空编辑器（真实键盘 selectAll+Backspace；Draft.js 状态只认 trusted 输入，
+//      fill/clear 仅支持原生 input/textarea，对 contenteditable 无效，改 innerText 会假清空） ----------
+const ED = '.public-DraftEditor-content[contenteditable=true]';
+await page.click(ED).catch(() => {});
+await page.evaluate(`document.querySelector(${JSON.stringify(ED)}).focus()`);
+let cleared = false;
+for (let round = 0; round < 15; round++) {
+  await page.keyboard.press('Meta+a');
+  await new Promise(r => setTimeout(r, 300));
+  await page.keyboard.press('Backspace');
+  await new Promise(r => setTimeout(r, 700));
+  const st = await page.evaluate(`(()=>{const e=document.querySelector('.public-DraftEditor-content');return JSON.stringify({chars:e.innerText.trim().length, blocks:e.querySelectorAll('[data-block]').length, imgs:e.querySelectorAll('img').length})})()`);
   const s = JSON.parse(st);
-  console.log(`清空-退格${round}: 字数=${s.chars} 块=${s.blocks} 图=${s.imgs}`);
-  if (s.chars === 0 && s.blocks <= 1 && s.imgs === 0) break;
-  if (s.chars === 0 && round >= 3) {
-    // 还剩 atomic 块（图片）时退格删不动，换前删
-    const st2 = await page.evaluate(`(()=>{
-      const e=document.querySelector('.public-DraftEditor-content');
-      for(let i=0;i<200;i++) e.dispatchEvent(new KeyboardEvent('keydown',{key:'Delete',keyCode:46,which:46,bubbles:true,cancelable:true}));
-      return JSON.stringify({chars:e.innerText.trim().length, blocks:e.querySelectorAll('[data-block]').length, imgs:e.querySelectorAll('img').length});
-    })()`);
-    const s2 = JSON.parse(st2);
-    console.log(`清空-前删${round}: 字数=${s2.chars} 块=${s2.blocks} 图=${s2.imgs}`);
-    if (s2.chars === 0 && s2.blocks <= 1 && s2.imgs === 0) break;
-  }
+  console.log(`清空${round}: 字数=${s.chars} 块=${s.blocks} 图=${s.imgs}`);
+  if (s.chars === 0 && s.blocks <= 1 && s.imgs === 0) { cleared = true; break; }
+}
+if (!cleared) {
+  console.error('清场未干净，为避免内容叠加已中止，请人工清空编辑器后重跑');
+  process.exit(1);
 }
 
 // ---------- 5. 点「导入」→ 菜单「导入文档」→ 「选择本地文档」→ 文件框 ----------
@@ -180,10 +182,11 @@ for (let i = 0; i < 40; i++) {
     const e=document.querySelector('.public-DraftEditor-content');
     if(!e) return null;
     const t=e.innerText;
+    const norm=t.replace(/[#*!()[\\]>\\- ]/g,'');
     const imgs=[...e.querySelectorAll('img')];
     const zhimg=imgs.filter(i=>/zhimg\\.com|pic-private\\.zhihu/.test(i.src)).length;
     const remote=imgs.filter(i=>/^https?:/.test(i.src)&&!/zhimg|pic-private/.test(i.src)).length;
-    const tail=(t.match(new RegExp(${JSON.stringify(tailMark)}.replace(/[.*+?^$\{\}()|\[\]\\]/g,'\\$&'),'g'))||[]).length;
+    const tail=(norm.match(new RegExp(${JSON.stringify(tailMark)}.replace(/[.*+?^$\{\}()|\[\]\\]/g,'\\$&'),'g'))||[]).length;
     return JSON.stringify({chars:t.length, blocks:e.querySelectorAll('[data-block]').length, imgs:imgs.length, zhimg, remote, tail, head:t.slice(0,30)});
   })()`);
   if (!st) continue;

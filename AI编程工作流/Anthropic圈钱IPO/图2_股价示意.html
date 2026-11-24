@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background:#0f1420;
+    color:#e8edf5;
+    font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    padding:44px 48px 40px;
+    width:1080px;
+  }
+  h1 { font-size:34px; font-weight:700; letter-spacing:.5px; }
+  .sub { font-size:17px; color:#93a0b5; margin-top:10px; }
+  .legend { display:flex; gap:26px; margin:26px 0 8px; font-size:15px; color:#93a0b5; }
+  .legend span::before { content:""; display:inline-block; width:14px; height:14px; border-radius:3px; margin-right:8px; vertical-align:-2px; }
+  .l1::before { background:#2f6fed; }
+  .l2::before { background:#e0a326; }
+  .l3::before { background:#e0483d; }
+  .chart { margin-top:22px; }
+  .row { margin-bottom:26px; }
+  .labels { display:flex; justify-content:space-between; font-size:17px; margin-bottom:8px; }
+  .labels .name { color:#cdd6e4; }
+  .labels .val { font-weight:700; font-size:19px; }
+  .track { position:relative; height:34px; }
+  .axis { position:absolute; top:0; bottom:0; width:2px; background:#5b6b82; left:41.9%; }
+  .bar { position:absolute; top:0; height:34px; border-radius:4px; }
+  .axislabel { position:absolute; top:-22px; font-size:14px; color:#e0a326; transform:translateX(-50%); left:41.9%; }
+  .note { margin-top:6px; font-size:16px; color:#93a0b5; }
+  .conclusion {
+    margin-top:30px; padding:22px 26px; background:#1a2334;
+    border-left:5px solid #e0a326; border-radius:6px;
+    font-size:22px; font-weight:600; line-height:1.6;
+  }
+  .footer { margin-top:24px; font-size:14px; color:#67758b; }
+</style>
+</head>
+<body>
+  <h1>Anthropic 上市两天的五个关键价位</h1>
+  <div class="sub">发行价 83 美元 · 数据取自 2026-11-19 至 11-20 公开行情</div>
+  <div class="legend">
+    <span class="l1">首日 11-19</span>
+    <span class="l2">发行价基准线</span>
+    <span class="l3">次日 11-20</span>
+  </div>
+  <div class="chart">
+    <div class="row">
+      <div class="labels"><span class="name">首日开盘</span><span class="val">111.50</span></div>
+      <div class="track"><div class="axis"></div><div class="axislabel">发行价 83</div><div class="bar" style="left:41.9%; width:41.6%; background:#2f6fed;"></div></div>
+    </div>
+    <div class="row">
+      <div class="labels"><span class="name">首日盘中最高</span><span class="val">115.10</span></div>
+      <div class="track"><div class="axis"></div><div class="bar" style="left:41.9%; width:43.3%; background:#2f6fed;"></div></div>
+    </div>
+    <div class="row">
+      <div class="labels"><span class="name">首日收盘</span><span class="val">97.17　(+17.07%)</span></div>
+      <div class="track"><div class="axis"></div><div class="bar" style="left:41.9%; width:14.9%; background:#2f6fed;"></div></div>
+    </div>
+    <div class="row">
+      <div class="labels"><span class="name">次日盘中最低</span><span class="val">83.05</span></div>
+      <div class="track"><div class="axis"></div><div class="bar" style="left:41.9%; width:0.4%; min-width:4px; background:#e0483d;"></div></div>
+      <div class="note">距发行价仅 5 美分</div>
+    </div>
+    <div class="row">
+      <div class="labels"><span class="name">次日收盘</span><span class="val">88.91　(-8.5%，仍高于发行价 7.1%)</span></div>
+      <div class="track"><div class="axis"></div><div class="bar" style="left:41.9%; width:3.2%; background:#e0483d;"></div></div>
+    </div>
+  </div>
+  <div class="conclusion">盘中最低距发行价仅 5 美分，但收盘未破发——逼近破发，终究没有破发。</div>
+  <div class="footer">示意：横轴以 60—135 美元区间等比映射，灰色竖线为 83 美元发行价基准。</div>
+</body>
+</html>

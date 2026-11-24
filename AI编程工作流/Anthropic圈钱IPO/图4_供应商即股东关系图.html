@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background:#0f1420; color:#e8edf5;
+    font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    padding:46px 48px 40px; width:1200px;
+  }
+  h1 { font-size:36px; font-weight:700; letter-spacing:.5px; }
+  .sub { font-size:17px; color:#93a0b5; margin-top:10px; }
+
+  .stage { display:flex; align-items:stretch; gap:0; margin-top:36px; }
+
+  .side { flex:1; display:flex; flex-direction:column; gap:14px; }
+  .card {
+    background:#18202f; border:1px solid #2b3a50; border-radius:12px;
+    padding:20px 22px;
+  }
+  .card .cap { font-size:15px; color:#8fa0ba; margin-bottom:12px; letter-spacing:1px; }
+  .chips { display:flex; flex-wrap:wrap; gap:10px; }
+  .chip {
+    background:#22304a; border:1px solid #3a517a; border-radius:999px;
+    padding:9px 15px; font-size:17px; font-weight:600; color:#dce7f7;
+  }
+  .chip.hl { background:#3a2a1a; border-color:#8a6326; color:#ffcf7a; }
+  .fund {
+    margin-top:16px; background:#1c2738; border-left:4px solid #e0a326;
+    border-radius:6px; padding:12px 16px; font-size:16px; color:#e8c98c;
+  }
+  .fund b { font-size:20px; color:#ffcf7a; }
+
+  .deals .deal {
+    background:#16202e; border:1px solid #2b3a50; border-radius:10px;
+    padding:14px 16px; margin-bottom:11px;
+  }
+  .deals .deal:last-child { margin-bottom:0; }
+  .deals .who { font-size:16px; color:#9fb0c8; }
+  .deals .amt { font-size:24px; font-weight:700; color:#7fd1a6; margin-top:3px; }
+  .deals .amt small { display:block; font-size:14px; color:#8fa0ba; font-weight:400; margin-top:3px; }
+
+  .center { width:270px; display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; }
+  .core {
+    width:210px; height:210px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #2b5fd9, #16307a);
+    border:3px solid #5b8cff; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; text-align:center;
+    box-shadow:0 0 40px rgba(60,110,240,.35);
+  }
+  .core .name { font-size:30px; font-weight:800; letter-spacing:.5px; }
+  .core .tick { font-size:15px; color:#bcd2ff; margin-top:6px; }
+
+  .flow { display:flex; align-items:center; justify-content:center; padding:0 6px; min-width:118px; flex-direction:column; gap:7px; }
+  .arrow { font-size:40px; line-height:1; color:#e0a326; font-weight:700; }
+  .arrow.back { color:#7fd1a6; }
+  .flow .lbl { font-size:13px; color:#93a0b5; text-align:center; line-height:1.35; white-space:nowrap; }
+
+  .bottom {
+    margin-top:38px; background:#1a2334; border:1px solid #e0a326;
+    border-radius:10px; padding:22px 28px; text-align:center;
+  }
+  .bottom .bang { font-size:26px; font-weight:700; color:#ffcf7a; line-height:1.6; }
+  .bottom .small { font-size:15px; color:#93a0b5; margin-top:10px; }
+  .footer { margin-top:22px; font-size:14px; color:#67758b; text-align:center; }
+</style>
+</head>
+<body>
+  <h1>供应商即股东：Anthropic 的“循环”资本局</h1>
+  <div class="sub">募来的钱签成长单，长单的钱又流回股东——招股书披露的双向关系</div>
+
+  <div class="stage">
+    <!-- 左侧：既是股东又是供应商 -->
+    <div class="side">
+      <div class="card">
+        <div class="cap">一手身份：股东 + 供应商</div>
+        <div class="chips">
+          <span class="chip">谷歌</span>
+          <span class="chip">英伟达</span>
+          <span class="chip">微软</span>
+          <span class="chip">AMD</span>
+          <span class="chip">博通</span>
+          <span class="chip">美光</span>
+          <span class="chip">台积电</span>
+        </div>
+        <div class="fund">七家合计认购 <b>260 亿美元</b> 私募股份<div style="font-size:14px;color:#a9b7cc;margin-top:6px;">同时卖芯片 / 云服务给 Anthropic</div></div>
+      </div>
+    </div>
+
+    <!-- 箭头：股东 -> Anthropic -->
+    <div class="flow">
+      <div class="lbl">掏钱入股</div>
+      <div class="arrow">→</div>
+      <div class="arrow back">←</div>
+      <div class="lbl">卖算力 / 收订单</div>
+    </div>
+
+    <!-- 中心 -->
+    <div class="center">
+      <div class="core">
+        <div class="name">Anthropic</div>
+        <div class="tick">纳斯达克 · ANT</div>
+      </div>
+    </div>
+
+    <!-- 箭头：Anthropic -> 长单 -->
+    <div class="flow">
+      <div class="lbl">签长期大单</div>
+      <div class="arrow">→</div>
+      <div class="arrow back">←</div>
+      <div class="lbl">钱转一圈回来</div>
+    </div>
+
+    <!-- 右侧：承诺金额 -->
+    <div class="side">
+      <div class="card deals">
+        <div class="cap">另一手身份：收下长期算力大单</div>
+        <div class="deal">
+          <div class="who">谷歌（至 2033 年）</div>
+          <div class="amt">≥ 1213 亿美元 <small>云服务采购</small></div>
+        </div>
+        <div class="deal">
+          <div class="who">亚马逊（至 2036 年）</div>
+          <div class="amt">≥ 1100 亿美元 <small>云服务采购</small></div>
+        </div>
+        <div class="deal">
+          <div class="who">博通（TPU 相关设备租赁）</div>
+          <div class="amt">约 1612 亿美元 <small>设备租金</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <div class="bang">掏钱入股，再签长期大单，钱转一圈回到股东手里。</div>
+    <div class="small">260 亿美元私募的认购方，与长期算力大单的收款方高度重叠——融进来的钱，有相当一部分会变成未来数年的采购与租金。</div>
+  </div>
+  <div class="footer">数据来源：证券时报《7人，5年，2股控制公司，1万亿美元……》及第一财经等公开报道（据 Anthropic 招股书）｜本图自制</div>
+</body>
+</html>

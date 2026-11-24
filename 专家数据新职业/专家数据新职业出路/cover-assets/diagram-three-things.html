@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  body { margin:0; background:#f7f6f2; font-family:-apple-system,"PingFang SC","Hiragino Sans GB",sans-serif; }
+  .card { width:1080px; padding:56px 64px; box-sizing:border-box; background:#f7f6f2; }
+  h1 { font-size:44px; margin:0 0 8px; color:#1a1a1a; letter-spacing:1px; }
+  .sub { font-size:22px; color:#777; margin-bottom:40px; }
+  .price { display:flex; align-items:baseline; gap:12px; margin-bottom:36px; }
+  .price .num { font-size:56px; font-weight:800; color:#c0392b; }
+  .price .unit { font-size:24px; color:#c0392b; font-weight:600; }
+  .price .buy { font-size:26px; color:#333; }
+  .arrow { text-align:center; font-size:30px; color:#999; margin:4px 0 28px; }
+  .items { display:flex; gap:24px; }
+  .item { flex:1; background:#fff; border-radius:16px; padding:28px 26px; box-shadow:0 2px 12px rgba(0,0,0,.06); border-top:8px solid #2c6fbb; }
+  .item:nth-child(2) { border-top-color:#e67e22; }
+  .item:nth-child(3) { border-top-color:#27ae60; }
+  .item h2 { font-size:28px; margin:0 0 12px; color:#1a1a1a; }
+  .item p { font-size:20px; line-height:1.6; color:#555; margin:0 0 16px; }
+  .tag { display:inline-block; font-size:18px; padding:6px 14px; border-radius:999px; font-weight:600; }
+  .t1 { background:#eaf2fb; color:#2c6fbb; }
+  .t2 { background:#fdf1e4; color:#c96a10; }
+  .t3 { background:#e8f7ee; color:#1e8a4c; }
+  .foot { margin-top:36px; font-size:20px; color:#888; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>专家时薪上千元，钱到底买的是什么</h1>
+  <div class="sub">拆解一道专家评测单的定价构成</div>
+  <div class="price">
+    <span class="num">¥1000</span><span class="unit">/小时</span>
+    <span class="buy">买的不是题，是三样东西</span>
+  </div>
+  <div class="arrow">↓</div>
+  <div class="items">
+    <div class="item">
+      <h2>答案标准</h2>
+      <p>谁有资格定义"这道题算答对了"。通用题库已被刷爆，值钱的变成"什么是好答案"的尺子。</p>
+      <span class="tag t1">越保值</span>
+    </div>
+    <div class="item">
+      <h2>可验证性</h2>
+      <p>题目要有唯一可核对的判分依据，让模型答完能自动判对错，不用另请人吵架。</p>
+      <span class="tag t2">中等</span>
+    </div>
+    <div class="item">
+      <h2>分布外案例</h2>
+      <p>模型合成数据覆盖不到的边角病例、罕见判例、现场事故——真实世界里长出来的样本。</p>
+      <span class="tag t3">随模型变强而萎缩</span>
+    </div>
+  </div>
+  <div class="foot">三样东西的保鲜期不一样，定价权也不一样。</div>
+</div>
+</body>
+</html>
