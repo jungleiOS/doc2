@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background:#0f1420;
+    color:#e8edf5;
+    font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    padding:44px 48px 40px;
+    width:1080px;
+  }
+  h1 { font-size:34px; font-weight:700; letter-spacing:.5px; }
+  .sub { font-size:17px; color:#93a0b5; margin-top:10px; }
+  .chart { margin-top:54px; position:relative; }
+  .refline { position:absolute; top:-30px; bottom:26px; left:55%; width:2px; background:#e0a326; }
+  .reflabel { position:absolute; top:-30px; left:55%; transform:translateX(-50%); font-size:15px; color:#e0a326; white-space:nowrap; }
+  .row { margin-bottom:30px; }
+  .labels { display:flex; justify-content:space-between; font-size:17px; margin-bottom:8px; }
+  .labels .name { color:#cdd6e4; }
+  .labels .val { font-weight:700; font-size:19px; }
+  .track { position:relative; height:34px; background:#1a2334; border-radius:4px; }
+  .bar { position:absolute; left:0; top:0; height:34px; border-radius:4px; background:#2f6fed; }
+  .bar.over { background:#e0483d; }
+  .note { margin-top:26px; font-size:16px; color:#93a0b5; line-height:1.7; }
+  .conclusion {
+    margin-top:26px; padding:22px 26px; background:#1a2334;
+    border-left:5px solid #e0483d; border-radius:6px;
+    font-size:22px; font-weight:600; line-height:1.6;
+  }
+  .footer { margin-top:22px; font-size:14px; color:#67758b; }
+</style>
+</head>
+<body>
+  <h1>2026 年三季度：资本开支 ÷ 经营现金流</h1>
+  <div class="sub">超过 100% 意味着主业挣的钱已经不够买卡建机房</div>
+  <div class="chart">
+    <div class="refline"></div>
+    <div class="reflabel">100% = 挣多少花多少</div>
+    <div class="row">
+      <div class="labels"><span class="name">亚马逊</span><span class="val">约 182%</span></div>
+      <div class="track"><div class="bar over" style="width:91%;"></div></div>
+    </div>
+    <div class="row">
+      <div class="labels"><span class="name">Alphabet（谷歌母公司）</span><span class="val">约 121%</span></div>
+      <div class="track"><div class="bar over" style="width:60.5%;"></div></div>
+    </div>
+    <div class="row">
+      <div class="labels"><span class="name">Meta</span><span class="val">约 106%</span></div>
+      <div class="track"><div class="bar over" style="width:53%;"></div></div>
+    </div>
+  </div>
+  <div class="note">口径：亚马逊 Q3 资本开支约 773 亿美元 vs 经营现金流约 425 亿；Alphabet 约 514 亿 vs 423 亿；Meta 约 349 亿 vs 328 亿。三家当季自由现金流分别约为 -348 亿、-91 亿、-21 亿美元。</div>
+  <div class="conclusion">缺口不靠主业补，就得靠发债和 IPO 补——这正是「资金短缺」警告的落点。</div>
+  <div class="footer">据各公司 2026 年三季报，Technology.org 2026-11-09 汇总口径整理</div>
+</body>
+</html>

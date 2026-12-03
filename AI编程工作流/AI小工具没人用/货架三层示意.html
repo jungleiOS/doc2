@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif;
+    background: #ffffff;
+    padding: 48px 56px;
+    width: 1200px;
+  }
+  h1 {
+    font-size: 30px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 8px;
+  }
+  .sub {
+    font-size: 17px;
+    color: #666;
+    margin-bottom: 36px;
+  }
+  .row {
+    display: flex;
+    align-items: stretch;
+    margin-bottom: 20px;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .stage {
+    width: 220px;
+    background: #f6f8fa;
+    padding: 24px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1px solid #e5e5e5;
+  }
+  .stage .num {
+    font-size: 14px;
+    color: #999;
+    margin-bottom: 6px;
+  }
+  .stage .name {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+  .col {
+    flex: 1;
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .col + .col { border-left: 1px dashed #e0e0e0; }
+  .col .tag {
+    font-size: 13px;
+    color: #999;
+    margin-bottom: 6px;
+  }
+  .col .txt {
+    font-size: 16.5px;
+    line-height: 1.55;
+    color: #333;
+  }
+  .col.now .txt { color: #b03a2e; }
+  .footer {
+    margin-top: 28px;
+    font-size: 19px;
+    font-weight: 600;
+    color: #1a1a1a;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+  <h1>一个工具从「做出来」到「真有人用」，中间隔着三层货架</h1>
+  <div class="sub">AI 把「写出来」的成本打到了接近零，这三层一层都没降</div>
+
+  <div class="row">
+    <div class="stage">
+      <div class="num">第一层</div>
+      <div class="name">被发现</div>
+    </div>
+    <div class="col">
+      <div class="tag">以前谁提供</div>
+      <div class="txt">应用商店、搜索引擎、软件下载站、科技媒体报道</div>
+    </div>
+    <div class="col now">
+      <div class="tag">现在剩什么</div>
+      <div class="txt">商店不收录个人脚本，搜索结果页被 AI 摘要直接截流</div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="stage">
+      <div class="num">第二层</div>
+      <div class="name">敢不敢装</div>
+    </div>
+    <div class="col">
+      <div class="tag">以前谁提供</div>
+      <div class="txt">商店审核、媒体评测、大厂品牌背书</div>
+    </div>
+    <div class="col now">
+      <div class="tag">现在剩什么</div>
+      <div class="txt">来路不明的生成物，要权限没人担保，中毒找谁都不知道</div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="stage">
+      <div class="num">第三层</div>
+      <div class="name">敢不敢依赖</div>
+    </div>
+    <div class="col">
+      <div class="tag">以前谁提供</div>
+      <div class="txt">有人持续维护更新，出了事找得到人</div>
+    </div>
+    <div class="col now">
+      <div class="tag">现在剩什么</div>
+      <div class="txt">一次性生成，系统一升级就失灵，作者自己就是唯一用户</div>
+    </div>
+  </div>
+
+  <div class="footer">做出来只要一个晚上，被用上要连过三道关。</div>
+</body>
+</html>
