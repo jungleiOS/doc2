@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#fff; font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; }
+  #shot { width:1100px; padding:48px 56px; background:#fff; }
+  .title { font-size:34px; font-weight:800; color:#1a1a1a; text-align:center; letter-spacing:1px; }
+  .sub { font-size:18px; color:#888; text-align:center; margin-top:12px; margin-bottom:36px; }
+  .flow { display:flex; align-items:center; justify-content:center; gap:16px; margin-bottom:34px; }
+  .box { border:2px solid #d8e4f0; background:#f5f9fd; border-radius:14px; padding:20px 24px; font-size:20px; color:#2b6cb0; font-weight:700; text-align:center; }
+  .arrow { font-size:28px; color:#bbb; }
+  .cards { display:flex; gap:24px; }
+  .card { flex:1; border:2px solid #e5e5e5; border-radius:16px; padding:28px; background:#fafafa; }
+  .card.a { border-color:#f0d8d8; background:#fdf5f5; }
+  .card.b { border-color:#e8e0d0; background:#fdfaf4; }
+  .num { font-size:16px; color:#fff; border-radius:20px; padding:4px 14px; display:inline-block; margin-bottom:14px; }
+  .a .num { background:#c0392b; }
+  .b .num { background:#b07d20; }
+  .h { font-size:26px; font-weight:800; margin-bottom:14px; }
+  .a .h { color:#c0392b; }
+  .b .h { color:#9a6c14; }
+  .desc { font-size:19px; color:#333; line-height:1.7; }
+  .eg { font-size:16px; color:#777; margin-top:16px; padding-top:14px; border-top:1px dashed #ddd; line-height:1.6; }
+  .foot { text-align:center; font-size:20px; color:#1a1a1a; font-weight:700; margin-top:32px; }
+</style>
+</head>
+<body>
+<div id="shot">
+  <div class="title">自动化偏见，两种出错方式</div>
+  <div class="sub">把判断交给看似权威的系统之后</div>
+  <div class="flow">
+    <div class="box">系统给出一个答案</div>
+    <div class="arrow">→</div>
+    <div class="box">你少找证据、少起疑心</div>
+    <div class="arrow">→</div>
+    <div class="box">出错</div>
+  </div>
+  <div class="cards">
+    <div class="card a">
+      <div class="num">第一类</div>
+      <div class="h">遗漏</div>
+      <div class="desc">系统没提醒的问题，你也没发现。<br>本该被拦下的错，就这么过去了。</div>
+      <div class="eg">例子　系统没标出文档里的一处矛盾，你通读一遍也没察觉。</div>
+    </div>
+    <div class="card b">
+      <div class="num">第二类</div>
+      <div class="h">委任</div>
+      <div class="desc">系统给了错的建议，你照单全收。<br>还觉得有权威背书，更放心了。</div>
+      <div class="eg">例子　系统给出一条错误结论，你没核对就签了字。</div>
+    </div>
+  </div>
+  <div class="foot">研究发现，这个毛病在新手和专家身上差不多。</div>
+</div>
+</body>
+</html>

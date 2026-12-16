@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#fff; font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; }
+  #shot { width:1100px; padding:48px 56px; background:#fff; }
+  .title { font-size:34px; font-weight:800; color:#1a1a1a; text-align:center; letter-spacing:1px; }
+  .sub { font-size:18px; color:#888; text-align:center; margin-top:12px; margin-bottom:34px; }
+  .q { display:flex; gap:18px; align-items:stretch; margin-bottom:20px; }
+  .qbox { flex:1; border:2px solid #d8e4f0; background:#f5f9fd; border-radius:16px; padding:24px 26px; }
+  .qtag { font-size:15px; color:#fff; background:#2b6cb0; border-radius:20px; padding:3px 12px; display:inline-block; margin-bottom:12px; }
+  .qtext { font-size:20px; color:#1a1a1a; font-weight:700; line-height:1.6; }
+  .res { display:flex; gap:18px; }
+  .r { flex:1; border-radius:16px; padding:22px 26px; border:2px solid; }
+  .yes { border-color:#f0d8d8; background:#fdf5f5; }
+  .no { border-color:#d8ead8; background:#f4faf4; }
+  .rtag { font-size:17px; font-weight:800; margin-bottom:10px; }
+  .yes .rtag { color:#c0392b; }
+  .no .rtag { color:#2e7d32; }
+  .rtext { font-size:18px; color:#333; line-height:1.65; }
+  .rtext b { color:#1a1a1a; }
+  .foot { text-align:center; font-size:19px; color:#888; margin-top:28px; }
+</style>
+</head>
+<body>
+<div id="shot">
+  <div class="title">一件事，能不能整段交给 AI</div>
+  <div class="sub">两个问题，有一个答「是」就别全交</div>
+  <div class="q">
+    <div class="qbox">
+      <div class="qtag">问题一</div>
+      <div class="qtext">做完之后，我是不是希望「会做它」这个本事<br>留在自己身上？</div>
+    </div>
+    <div class="qbox">
+      <div class="qtag">问题二</div>
+      <div class="qtext">这件事的结果如果错了，<br>签字负责的人是不是我？</div>
+    </div>
+  </div>
+  <div class="res">
+    <div class="r yes">
+      <div class="rtag">只要有一个「是」</div>
+      <div class="rtext">核心那一步自己走。<br><b>AI 当陪练、当校对，不当代笔。</b></div>
+    </div>
+    <div class="r no">
+      <div class="rtag">两个都「否」</div>
+      <div class="rtext">放心交出去。<br><b>换个格式、查个路线，没必要较劲。</b></div>
+    </div>
+  </div>
+  <div class="foot">比的不是 AI 做得好不好，是你会不会因此丢掉点什么。</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 750px; font-family: -apple-system, "PingFang SC", sans-serif; background: #f7f6f3; padding: 36px; }
+  h1 { font-size: 34px; color: #1a1a1a; text-align: center; margin-bottom: 8px; }
+  .sub { font-size: 20px; color: #888; text-align: center; margin-bottom: 32px; }
+  .row { display: flex; gap: 24px; }
+  .card { flex: 1; border-radius: 16px; padding: 28px; }
+  .lab { background: #eef3fb; border: 2px solid #b9cdec; }
+  .real { background: #fdf0ec; border: 2px solid #f0c4b4; }
+  .tag { display: inline-block; font-size: 20px; font-weight: 600; padding: 6px 16px; border-radius: 999px; margin-bottom: 20px; }
+  .lab .tag { background: #3b6fc4; color: #fff; }
+  .real .tag { background: #d0543a; color: #fff; }
+  .item { font-size: 22px; color: #333; line-height: 1.5; margin-bottom: 14px; padding-left: 30px; position: relative; }
+  .item::before { content: "·"; position: absolute; left: 8px; font-weight: 700; }
+  .result { margin-top: 22px; padding-top: 20px; border-top: 2px dashed rgba(0,0,0,.15); font-size: 24px; font-weight: 700; }
+  .lab .result { color: #3b6fc4; }
+  .real .result { color: #d0543a; }
+  .foot { margin-top: 28px; text-align: center; font-size: 20px; color: #999; }
+</style>
+</head>
+<body>
+  <h1>同一个「20 小时续航」，两种测法</h1>
+  <div class="sub">商品页小字里的测试条件，和你真实的使用，是两台电脑</div>
+  <div class="row">
+    <div class="card lab">
+      <span class="tag">实验室里</span>
+      <div class="item">屏幕亮度拉到最低</div>
+      <div class="item">本地循环播放 1080P 视频</div>
+      <div class="item">不开网页、不挂后台</div>
+      <div class="item">CPU 全程基本在睡觉</div>
+      <div class="result">测出：续航 20 小时</div>
+    </div>
+    <div class="card real">
+      <span class="tag">你的日常</span>
+      <div class="item">亮度拉到看得清</div>
+      <div class="item">十几个网页 + 微信挂着</div>
+      <div class="item">视频会议、文档来回切</div>
+      <div class="item">CPU 和屏幕一起发力</div>
+      <div class="result">实际：3~4 小时</div>
+    </div>
+  </div>
+  <div class="foot">数字没说谎，骗你的是数字背后的测试条件</div>
+</body>
+</html>

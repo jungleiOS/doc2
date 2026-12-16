@@ -28,9 +28,9 @@ const REPO = '/Users/jiangjun/Documents/kimi/Workspaces/zhihu';
 const raw = fs.readFileSync(path.isAbsolute(mdPath) ? mdPath : path.join(REPO, mdPath), 'utf8');
 const kept = [];
 for (const l of raw.split('\n')) {
-  if (l.startsWith('<!--')) break; // 图片溯源映射块，发布前删除
+  if (/^<!--\s*图片溯源映射/.test(l)) break; // 只剥文尾图片溯源映射块，不误判 <!-- 判断句 -->
   if (/^#\s/.test(l)) continue;      // 回答标题 = 问题标题，不导入
-  kept.push(l);
+  kept.push(l.replace(/<!--\s*判断句\s*-->/g, ''));
 }
 const md = kept.join('\n').trim() + '\n';
 const imgUrls = [...md.matchAll(/!\[.*?\]\((https?:\/\/[^)]+)\)/g)].map(m => m[1]);

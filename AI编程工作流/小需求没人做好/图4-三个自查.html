@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif;
+    background: #ffffff;
+    padding: 48px 56px;
+    width: 1200px;
+  }
+  h1 { font-size: 30px; font-weight: 700; color: #1a1a1a; margin-bottom: 8px; }
+  .sub { font-size: 17px; color: #666; margin-bottom: 36px; }
+  .q {
+    display: flex; align-items: center; margin-bottom: 20px;
+    border: 1px solid #e5e5e5; border-radius: 12px; overflow: hidden;
+  }
+  .idx {
+    width: 90px; align-self: stretch; background: #f6f8fa;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px; font-weight: 700; color: #999;
+    border-right: 1px solid #e5e5e5;
+  }
+  .body { flex: 1; padding: 22px 26px; }
+  .body .ask { font-size: 20px; font-weight: 700; color: #1a1a1a; margin-bottom: 6px; }
+  .body .mean { font-size: 16px; color: #666; line-height: 1.5; }
+  .verdict {
+    margin-top: 10px; padding: 22px 26px;
+    background: #f0f7f2; border: 1px solid #cde5d6; border-radius: 12px;
+    font-size: 19px; font-weight: 600; color: #1a6e3c; text-align: center;
+  }
+</style>
+</head>
+<body>
+  <h1>你的需求值不值得等一个产品？三个问题自查</h1>
+  <div class="sub">三条都中，答案就是别等了</div>
+
+  <div class="q">
+    <div class="idx">1</div>
+    <div class="body">
+      <div class="ask">换一个人、换一个项目，这个需求还成立吗？</div>
+      <div class="mean">不成立 = 市场规模只有你，产品大概率不会来</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="idx">2</div>
+    <div class="body">
+      <div class="ask">这个需求是长期的吗？</div>
+      <div class="mean">就一次的事，忍过去或手工做掉，连工具都不用造</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="idx">3</div>
+    <div class="body">
+      <div class="ask">最接近的现成方案，是不是总让你反过来迁就它？</div>
+      <div class="mean">是 = 你的需求长在具体场景里，通用产品磨掉的恰恰是它</div>
+    </div>
+  </div>
+
+  <div class="verdict">三条都中：会写代码就自己写，不会写就把需求说清楚，交给 AI 写。</div>
+</body>
+</html>

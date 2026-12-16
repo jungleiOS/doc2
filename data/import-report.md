@@ -1,6 +1,6 @@
 # 迁移报告
 
-生成时间：2026-12-03T05:07:49.320Z
+生成时间：2026-12-16T05:07:52.175Z
 数据源：只读导入，未修改任何原始文件
 数据库：`data/zhihu.db`（已加入 .gitignore，不入库）
 
@@ -8,42 +8,42 @@
 
 | 表 | 行数 |
 |----|------|
-| questions | 2184 |
-| drafts | 207 |
-| snapshots | 1163 |
-| answers | 150 |
-| likers | 793 |
-| liker_events | 739 |
-| question_decisions | 2725 |
-| tracked_answers | 488 |
-| recommend_items | 1190 |
-| raw_lines | 2223 |
+| questions | 2626 |
+| drafts | 221 |
+| snapshots | 1545 |
+| answers | 157 |
+| likers | 888 |
+| liker_events | 909 |
+| question_decisions | 3903 |
+| tracked_answers | 751 |
+| recommend_items | 1848 |
+| raw_lines | 2377 |
 
 带 GEO 关键词矩阵的草稿：6 篇
 
 ## 二、选题历史解析
 
-- 选题历史记录行（拆分粘连后）：816
+- 选题历史记录行（拆分粘连后）：880
 - 结构化成功：0
 - 部分解析（缺标题或缺日期）：0
 - 复盘行：126
 - 草稿行：0
 - 粘连行拆分：1
-- followed-pool 导入行：6612
-- 话题级问题对应表：43 张
+- followed-pool 导入行：8077
+- 话题级问题对应表：48 张
 
 ## 三、answers 快照
 
-- 成功导入快照记录：1163
+- 成功导入快照记录：1545
 
 ## 四、GEO 矩阵归属
 
-- 第 417 行 → `平板选购指南2026/三千预算iPad还是安卓平板/知乎回答-三千预算iPad还是安卓平板-v1.md`（匹配分 0.76）
-- 第 421 行 → `iOS功能/国行iPhone调休闹钟/知乎回答-国行iPhone调休闹钟-v1.md`（匹配分 1.00）
-- 第 425 行 → `iPhone18Pro/全球售价/知乎回答-iPhone18Pro全球售价-v1.md`（匹配分 0.96）
-- 第 429 行 → `iPhone18Pro/国行SiriAI/知乎回答-iPhone18Pro国行SiriAI-v1.md`（匹配分 0.87）
-- 第 433 行 → `iOS功能/iPhone接力功能/知乎回答-iPhone接力功能-v2.md`（匹配分 0.83）
-- 第 437 行 → `平板选购指南2026/iPadPro主力生产力/知乎回答-iPadPro主力生产力-v1.md`（匹配分 0.87）
+- 第 456 行 → `平板选购指南2026/三千预算iPad还是安卓平板/知乎回答-三千预算iPad还是安卓平板-v1.md`（匹配分 0.76）
+- 第 460 行 → `iOS功能/国行iPhone调休闹钟/知乎回答-国行iPhone调休闹钟-v1.md`（匹配分 1.00）
+- 第 464 行 → `iPhone18Pro/全球售价/知乎回答-iPhone18Pro全球售价-v1.md`（匹配分 0.96）
+- 第 468 行 → `iPhone18Pro/国行SiriAI/知乎回答-iPhone18Pro国行SiriAI-v1.md`（匹配分 0.87）
+- 第 472 行 → `iOS功能/iPhone接力功能/知乎回答-iPhone接力功能-v2.md`（匹配分 0.83）
+- 第 476 行 → `平板选购指南2026/iPadPro主力生产力/知乎回答-iPadPro主力生产力-v1.md`（匹配分 0.87）
 
 
 
@@ -60,7 +60,7 @@
 
 > `data/raw` 是原始数据落地区，数据库从中派生。本节逐条列出顶层每个文件的去向。
 
-**已入库（116）**
+**已入库（167）**
 
 - `answers-2026-11-05.json` → 回答快照 → snapshots
 - `answers-2026-11-08.json` → 回答快照 → snapshots
@@ -85,6 +85,19 @@
 - `answers-2026-11-30.json` → 回答快照 → snapshots
 - `answers-2026-12-01.json` → 回答快照 → snapshots
 - `answers-2026-12-02.json` → 回答快照 → snapshots
+- `answers-2026-12-03.json` → 回答快照 → snapshots
+- `answers-2026-12-04.json` → 回答快照 → snapshots
+- `answers-2026-12-05.json` → 回答快照 → snapshots
+- `answers-2026-12-06.json` → 回答快照 → snapshots
+- `answers-2026-12-07.json` → 回答快照 → snapshots
+- `answers-2026-12-08.json` → 回答快照 → snapshots
+- `answers-2026-12-09.json` → 回答快照 → snapshots
+- `answers-2026-12-10.json` → 回答快照 → snapshots
+- `answers-2026-12-11.json` → 回答快照 → snapshots
+- `answers-2026-12-12.json` → 回答快照 → snapshots
+- `answers-2026-12-13.json` → 回答快照 → snapshots
+- `answers-2026-12-14.json` → 回答快照 → snapshots
+- `answers-2026-12-15.json` → 回答快照 → snapshots
 - `cli-recommend-2026-11-10.json` → 推荐流 → recommend_items
 - `cli-recommend-2026-11-11.json` → 推荐流 → recommend_items
 - `cli-recommend-2026-11-12.json` → 推荐流 → recommend_items
@@ -102,6 +115,15 @@
 - `cli-recommend-2026-11-30.json` → 推荐流 → recommend_items
 - `cli-recommend-2026-12-01.json` → 推荐流 → recommend_items
 - `cli-recommend-2026-12-02.json` → 推荐流 → recommend_items
+- `cli-recommend-2026-12-03.json` → 推荐流 → recommend_items
+- `cli-recommend-2026-12-04.json` → 推荐流 → recommend_items
+- `cli-recommend-2026-12-06.json` → 推荐流 → recommend_items
+- `cli-recommend-2026-12-07.json` → 推荐流 → recommend_items
+- `cli-recommend-2026-12-10.json` → 推荐流 → recommend_items
+- `cli-recommend-2026-12-11.json` → 推荐流 → recommend_items
+- `cli-recommend-2026-12-12.json` → 推荐流 → recommend_items
+- `cli-recommend-2026-12-13.json` → 推荐流 → recommend_items
+- `cli-recommend-2026-12-15.json` → 推荐流 → recommend_items
 - `followed-pool.jsonl` → 关注问题池 → questions
 - `liker-scan` → 互动扫描 → likers / liker_events
 - `scout-run-2026-11-05-2138.json` → 选题决策 → question_decisions
@@ -154,6 +176,22 @@
 - `scout-run-2026-12-01-2121.json` → 选题决策 → question_decisions
 - `scout-run-2026-12-01-2126.json` → 选题决策 → question_decisions
 - `scout-run-2026-12-02-2118.json` → 选题决策 → question_decisions
+- `scout-run-2026-12-03-2100.json` → 选题决策 → question_decisions
+- `scout-run-2026-12-03-2104.json` → 选题决策 → question_decisions
+- `scout-run-2026-12-04-2135.json` → 选题决策 → question_decisions
+- `scout-run-2026-12-06-0816.json` → 选题决策 → question_decisions
+- `scout-run-2026-12-06-0818.json` → 选题决策 → question_decisions
+- `scout-run-2026-12-06-1927.json` → 选题决策 → question_decisions
+- `scout-run-2026-12-07-1857.json` → 选题决策 → question_decisions
+- `scout-run-2026-12-07-1859.json` → 选题决策 → question_decisions
+- `scout-run-2026-12-09-2209.json` → 选题决策 → question_decisions
+- `scout-run-2026-12-09-2216.json` → 选题决策 → question_decisions
+- `scout-run-2026-12-10-2256.json` → 选题决策 → question_decisions
+- `scout-run-2026-12-10-2304.json` → 选题决策 → question_decisions
+- `scout-run-2026-12-11-1559.json` → 选题决策 → question_decisions
+- `scout-run-2026-12-12-1951.json` → 选题决策 → question_decisions
+- `scout-run-2026-12-13-2023.json` → 选题决策 → question_decisions
+- `scout-run-2026-12-15-1815.json` → 选题决策 → question_decisions
 - `tracked-answers-2026-11-08.jsonl` → 关注作者新回答 → tracked_answers
 - `tracked-answers-2026-11-09.jsonl` → 关注作者新回答 → tracked_answers
 - `tracked-answers-2026-11-10.jsonl` → 关注作者新回答 → tracked_answers
@@ -178,8 +216,21 @@
 - `tracked-answers-2026-12-01.jsonl` → 关注作者新回答 → tracked_answers
 - `tracked-answers-2026-12-02.jsonl` → 关注作者新回答 → tracked_answers
 - `tracked-answers-2026-12-03.jsonl` → 关注作者新回答 → tracked_answers
+- `tracked-answers-2026-12-04.jsonl` → 关注作者新回答 → tracked_answers
+- `tracked-answers-2026-12-05.jsonl` → 关注作者新回答 → tracked_answers
+- `tracked-answers-2026-12-06.jsonl` → 关注作者新回答 → tracked_answers
+- `tracked-answers-2026-12-07.jsonl` → 关注作者新回答 → tracked_answers
+- `tracked-answers-2026-12-08.jsonl` → 关注作者新回答 → tracked_answers
+- `tracked-answers-2026-12-09.jsonl` → 关注作者新回答 → tracked_answers
+- `tracked-answers-2026-12-10.jsonl` → 关注作者新回答 → tracked_answers
+- `tracked-answers-2026-12-11.jsonl` → 关注作者新回答 → tracked_answers
+- `tracked-answers-2026-12-12.jsonl` → 关注作者新回答 → tracked_answers
+- `tracked-answers-2026-12-13.jsonl` → 关注作者新回答 → tracked_answers
+- `tracked-answers-2026-12-14.jsonl` → 关注作者新回答 → tracked_answers
+- `tracked-answers-2026-12-15.jsonl` → 关注作者新回答 → tracked_answers
+- `tracked-answers-2026-12-16.jsonl` → 关注作者新回答 → tracked_answers
 
-**已知忽略（84）**
+**已知忽略（109）**
 
 - `collect-result.json`：上轮采集的控制台结果，明细见 tracked-answers-*.jsonl
 - `scout-raw-2026-11-05-2135.json`：采集原始响应，关键字段已存进 question_decisions 的 payload_json
@@ -261,14 +312,60 @@
 - `scout-raw-2026-12-02-2110.json`：采集原始响应，关键字段已存进 question_decisions 的 payload_json
 - `scout-raw-2026-12-02-2114.json`：采集原始响应，关键字段已存进 question_decisions 的 payload_json
 - `scout-raw-2026-12-02-2118.json`：采集原始响应，关键字段已存进 question_decisions 的 payload_json
+- `scout-raw-2026-12-03-2056.json`：采集原始响应，关键字段已存进 question_decisions 的 payload_json
+- `scout-raw-2026-12-03-2101.json`：采集原始响应，关键字段已存进 question_decisions 的 payload_json
+- `scout-raw-2026-12-03-merged.json`：采集原始响应，关键字段已存进 question_decisions 的 payload_json
+- `scout-raw-2026-12-04-2126.json`：采集原始响应，关键字段已存进 question_decisions 的 payload_json
+- `scout-raw-2026-12-04-2135.json`：采集原始响应，关键字段已存进 question_decisions 的 payload_json
+- `scout-raw-2026-12-06-0807.json`：采集原始响应，关键字段已存进 question_decisions 的 payload_json
+- `scout-raw-2026-12-06-0816.json`：采集原始响应，关键字段已存进 question_decisions 的 payload_json
+- `scout-raw-2026-12-06-1918.json`：采集原始响应，关键字段已存进 question_decisions 的 payload_json
+- `scout-raw-2026-12-06-1922.json`：采集原始响应，关键字段已存进 question_decisions 的 payload_json
+- `scout-raw-2026-12-06-1930.json`：采集原始响应，关键字段已存进 question_decisions 的 payload_json
+- `scout-raw-2026-12-07-1840.json`：采集原始响应，关键字段已存进 question_decisions 的 payload_json
+- `scout-raw-2026-12-07-1845.json`：采集原始响应，关键字段已存进 question_decisions 的 payload_json
+- `scout-raw-2026-12-07-1849.json`：采集原始响应，关键字段已存进 question_decisions 的 payload_json
+- `scout-raw-2026-12-07-1853.json`：采集原始响应，关键字段已存进 question_decisions 的 payload_json
+- `scout-raw-2026-12-07-merged.json`：采集原始响应，关键字段已存进 question_decisions 的 payload_json
+- `scout-raw-2026-12-09-2204.json`：采集原始响应，关键字段已存进 question_decisions 的 payload_json
+- `scout-raw-2026-12-09-2211.json`：采集原始响应，关键字段已存进 question_decisions 的 payload_json
+- `scout-raw-2026-12-09-2214.json`：采集原始响应，关键字段已存进 question_decisions 的 payload_json
+- `scout-raw-2026-12-09-merged.json`：采集原始响应，关键字段已存进 question_decisions 的 payload_json
+- `scout-raw-2026-12-10-2253.json`：采集原始响应，关键字段已存进 question_decisions 的 payload_json
+- `scout-raw-2026-12-10-2256.json`：采集原始响应，关键字段已存进 question_decisions 的 payload_json
+- `scout-raw-2026-12-11-1551.json`：采集原始响应，关键字段已存进 question_decisions 的 payload_json
+- `scout-raw-2026-12-12-1943.json`：采集原始响应，关键字段已存进 question_decisions 的 payload_json
+- `scout-raw-2026-12-13-2014.json`：采集原始响应，关键字段已存进 question_decisions 的 payload_json
+- `scout-raw-2026-12-15-1808.json`：采集原始响应，关键字段已存进 question_decisions 的 payload_json
 - `track-collect-launchd.log`：运行日志，无需入库
 - `track-schedule.log`：运行日志，无需入库
 - `track-server.log`：运行日志，无需入库
 - `track-snapshot`：快照原始响应，明细已在 answers-*.json
 
-**未接入（20）**：这些文件没有导入通道，数据不会进库
+**未接入（41）**：这些文件没有导入通道，数据不会进库
 
-- `question-snapshots.jsonl`（2026-12-02 21:17）：无导入通道
+- `scout-brief-2026-12-15-1815.md`（2026-12-15 18:15）：无导入通道
+- `question-snapshots.jsonl`（2026-12-15 18:15）：无导入通道
+- `watchlist-refetch-2026-12-15.json`（2026-12-15 18:08）：无导入通道
+- `watchlist-refetch-2026-12-14.json`（2026-12-14 18:08）：无导入通道
+- `scout-brief-2026-12-13-2023.md`（2026-12-13 20:23）：无导入通道
+- `watchlist-refetch-2026-12-13.json`（2026-12-13 18:08）：无导入通道
+- `scout-brief-2026-12-12-1951.md`（2026-12-12 19:51）：无导入通道
+- `watchlist-refetch-2026-12-12.json`（2026-12-12 18:08）：无导入通道
+- `watchlist-refetch-2026-12-11.json`（2026-12-11 18:09）：无导入通道
+- `scout-brief-2026-12-11-1559.md`（2026-12-11 15:59）：无导入通道
+- `scout-brief-2026-12-10-2304.md`（2026-12-10 23:04）：无导入通道
+- `scout-brief-2026-12-10-2256.md`（2026-12-10 22:56）：无导入通道
+- `scout-brief-2026-12-10-2244.md`（2026-12-10 22:44）：无导入通道
+- `scout-brief-2026-12-10-2242.md`（2026-12-10 22:42）：无导入通道
+- `watchlist-refetch-2026-12-10.json`（2026-12-10 18:09）：无导入通道
+- `watchlist-refetch-2026-12-09.json`（2026-12-09 18:09）：无导入通道
+- `watchlist-refetch-2026-12-08.json`（2026-12-08 18:09）：无导入通道
+- `watchlist-refetch-2026-12-07.json`（2026-12-07 18:09）：无导入通道
+- `watchlist-refetch-2026-12-06.json`（2026-12-06 18:09）：无导入通道
+- `watchlist-refetch-2026-12-05.json`（2026-12-05 18:08）：无导入通道
+- `watchlist-refetch-2026-12-04.json`（2026-12-04 18:08）：无导入通道
+- `watchlist-refetch-2026-12-03.json`（2026-12-03 18:08）：无导入通道
 - `watchlist-refetch-2026-12-02.json`（2026-12-02 18:08）：无导入通道
 - `watchlist-refetch-2026-12-01.json`（2026-12-01 18:08）：无导入通道
 - `watchlist-refetch-2026-11-30.json`（2026-11-30 13:08）：无导入通道

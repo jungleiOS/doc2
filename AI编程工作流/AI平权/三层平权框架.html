@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif;
+    background: #ffffff;
+    padding: 48px 56px;
+    width: 1200px;
+  }
+  h1 {
+    font-size: 30px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 8px;
+  }
+  .sub {
+    font-size: 17px;
+    color: #666;
+    margin-bottom: 36px;
+  }
+  .row {
+    display: flex;
+    align-items: stretch;
+    margin-bottom: 20px;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .layer {
+    width: 240px;
+    padding: 26px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1px solid #e5e5e5;
+  }
+  .layer .num { font-size: 14px; color: #999; margin-bottom: 6px; }
+  .layer .name { font-size: 22px; font-weight: 700; color: #1a1a1a; }
+  .desc {
+    flex: 1;
+    padding: 26px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .desc .what { font-size: 18px; color: #333; line-height: 1.6; margin-bottom: 10px; }
+  .desc .verdict { font-size: 16px; line-height: 1.6; }
+  .r1 .layer { background: #eef6ee; }
+  .r1 .verdict { color: #1a7f37; font-weight: 600; }
+  .r2 .layer { background: #fdf3e7; }
+  .r2 .verdict { color: #b25f00; font-weight: 600; }
+  .r3 .layer { background: #fdeeee; }
+  .r3 .verdict { color: #c0392b; font-weight: 600; }
+  .foot {
+    margin-top: 28px;
+    font-size: 15px;
+    color: #888;
+    line-height: 1.7;
+  }
+</style>
+</head>
+<body>
+  <h1>「AI 实现平权」到底平的是哪一层</h1>
+  <div class="sub">把「平权」拆成三层，每一层的答案完全不一样</div>
+
+  <div class="row r1">
+    <div class="layer">
+      <div class="num">第一层</div>
+      <div class="name">使用权平权</div>
+    </div>
+    <div class="desc">
+      <div class="what">谁都用得起：过去要花钱请人做的事，现在自己动嘴就能做</div>
+      <div class="verdict">AI 已经兑现。这是成本被降到接近零之后的自然结果</div>
+    </div>
+  </div>
+
+  <div class="row r2">
+    <div class="layer">
+      <div class="num">第二层</div>
+      <div class="name">能力平权</div>
+    </div>
+    <div class="desc">
+      <div class="what">人人真有本事：拿到的结果是自己的本事，而不是租来的</div>
+      <div class="verdict">只兑现了一半。结果是借来的，提问和验收的能力借不来</div>
+    </div>
+  </div>
+
+  <div class="row r3">
+    <div class="layer">
+      <div class="num">第三层</div>
+      <div class="name">权利平权</div>
+    </div>
+    <div class="desc">
+      <div class="what">换来同等权利：收入、议价能力、社会地位跟着拉平</div>
+      <div class="verdict">不在工具的射程里。历史上从没有一种工具兑现过这一层</div>
+    </div>
+  </div>
+
+  <div class="foot">蒸汽机、内燃机、印刷术兑现的都是第一层，AI 目前也是。把三层混成一句「AI 实现平权」，争论就永远吵不到一块去。</div>
+</body>
+</html>

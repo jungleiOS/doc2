@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { width: 1080px; padding: 56px 60px; font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif; background: #fafaf7; color: #222; }
+  h2 { font-size: 34px; font-weight: 700; margin-bottom: 10px; color:#111; }
+  .sub { font-size: 20px; color:#777; margin-bottom: 36px; }
+  .chain { display: flex; flex-direction: column; gap: 0; }
+  .node { display: flex; align-items: stretch; gap: 24px; }
+  .badge { flex: 0 0 64px; display:flex; align-items:center; justify-content:center; }
+  .badge span { width:56px; height:56px; border-radius:50%; background:#1a4a8a; color:#fff; font-size:26px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .body { flex:1; background:#fff; border:1px solid #e3e0d8; border-radius:14px; padding:22px 26px; margin-bottom:18px; }
+  .title { font-size:25px; font-weight:700; margin-bottom:8px; }
+  .desc { font-size:20px; color:#555; line-height:1.55; }
+  .arrow { flex: 0 0 64px; display:flex; align-items:center; justify-content:center; }
+  .arrow div { width:2px; height:30px; background:#bbb; position:relative; }
+  .arrow div::after { content:""; position:absolute; bottom:0; left:50%; transform:translateX(-50%); border:7px solid transparent; border-top-color:#bbb; }
+  .end { background:#fff5f2; border:1px solid #f0c8bc; }
+  .end .title { color:#b33a1f; }
+</style>
+</head>
+<body>
+  <h2>AI 需求链条推演：钱最后从哪来？</h2>
+  <div class="sub">顺着「AI 商业化」往下推五步，断点在最后一环</div>
+  <div class="chain">
+    <div class="node">
+      <div class="badge"><span>1</span></div>
+      <div class="body">
+        <div class="title">企业花钱买 AI</div>
+        <div class="desc">采购理由是降本增效，预算来自人力成本科目。</div>
+      </div>
+    </div>
+    <div class="arrow"><div></div></div>
+    <div class="node">
+      <div class="badge"><span>2</span></div>
+      <div class="body">
+        <div class="title">被降的本，是白领的工资</div>
+        <div class="desc">数据录入、客服、基础文案、初级开发——AI 替代最顺手的岗位集中在办公室。</div>
+      </div>
+    </div>
+    <div class="arrow"><div></div></div>
+    <div class="node">
+      <div class="badge"><span>3</span></div>
+      <div class="body">
+        <div class="title">被裁的人，原来是买产品的人</div>
+        <div class="desc">企业产品的买家大头是拿工资的人；工资停了，消费跟着停。</div>
+      </div>
+    </div>
+    <div class="arrow"><div></div></div>
+    <div class="node">
+      <div class="badge"><span>4</span></div>
+      <div class="body">
+        <div class="title">于是企业互相买</div>
+        <div class="desc">你买我的云服务，我买你的 AI 接口——B 端对 B 端，账上营收互相冲销。</div>
+      </div>
+    </div>
+    <div class="arrow"><div></div></div>
+    <div class="node">
+      <div class="badge"><span>5</span></div>
+      <div class="body end">
+        <div class="title">断点：循环里没有外部买单的人</div>
+        <div class="desc">经济循环要转下去，得有人拿真金白银从循环外买东西。这个人正在被循环本身裁掉。</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
